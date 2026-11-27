@@ -562,6 +562,7 @@ section{ position:relative; z-index:1; padding:clamp(72px, 9vw, 128px) 0; }
 }
 .modal-visual svg{ width:76px; height:76px; color:var(--copper-bright); }
 .modal-close{
+  z-index:3;
   position:absolute; top:16px; right:16px;
   width:38px; height:38px; border-radius:50%;
   background:rgba(0,0,0,0.35);
@@ -573,6 +574,7 @@ section{ position:relative; z-index:1; padding:clamp(72px, 9vw, 128px) 0; }
 .modal-close:hover{ background:rgba(0,0,0,0.55); transform:rotate(90deg); }
 .modal-close svg{ width:16px; height:16px; }
 
+.modal-visual .status-badge{ right:66px; }
 .modal-body{ padding:30px 34px 34px; }
 .modal-body .card-category{ margin-bottom:10px; }
 .modal-body h3{ font-size:1.6rem; margin-bottom:16px; }
@@ -899,6 +901,8 @@ footer .container{
    icon: one of the inline SVGs defined in ICONS below
    ================================================================= */
 const ICONS = {
+  solar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="18" cy="4" r="2"/><path d="M18 0v1M22 4h2M14 4h-2M18 7v1M5 9h12l4 10H1L5 9zM4 14h15M9 9l-2 10M13 9l2 10M11 19v4M7 23h8"/></svg>`,
+  sankey: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 5C11 5 13 4 20 4" stroke-width="3" opacity=".8"/><path d="M4 9C11 9 13 17 20 17" stroke-width="3" opacity=".55"/><path d="M4 18C11 18 13 9 20 9" stroke-width="2" opacity=".7"/><path d="M2 3v8M2 16v4M22 2v9M22 15v4" stroke-width="3"/></svg>`,
   chip: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M7 6h10M10 19h4"/></svg>`,
   code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 6L2 12l6 6M16 6l6 6-6 6M13 3l-2 18"/></svg>`,
@@ -915,6 +919,32 @@ const STATUS_META = {
    If "image" is omitted (or the file doesn't exist), the icon is shown instead —
    so you can add photos one project at a time without breaking anything. */
 const projects = [
+  {
+    id: "pv-converter",
+    name: "Solar PV Power Converter",
+    status: "complete",
+    category: "Power Electronics / Embedded Systems · ELEC4123",
+    filters: ["hardware","software","complete"],
+    icon: "solar",
+    image: "assets/images/solar-pv.jpg",
+    description: "A solar-powered DC–DC conversion system designed to supply two loads with different requirements, combining fixed-voltage regulation and maximum power point tracking (MPPT).",
+    longDescription: "Developed as part of a UNSW power electronics design project. My primary contribution was the power stage, including converter design, component selection, simulation, hardware implementation and debugging. The system combines MOSFET switching, gate-drive circuitry, voltage and current sensing, Arduino-based control and protection. Fixed-voltage and MPPT operating modes were evaluated through simulation and laboratory testing, including output ripple and transient response.",
+    tech: ["Power Electronics","DC–DC Converters","MATLAB / Simulink","Arduino","PI Control","MPPT","Oscilloscope"],
+    link: "#"
+  },
+  {
+    id: "atlassian-sankey",
+    name: "Sankey Chart for Jira",
+    status: "complete",
+    category: "Software / Data Visualisation · COMP3900",
+    filters: ["software","complete"],
+    icon: "sankey",
+    image: "assets/images/sankey-chart.jpg",
+    description: "An interactive Sankey chart dashboard gadget for Jira, developed in collaboration with Atlassian to visualise issue transitions and workflow patterns.",
+    longDescription: "Developed as a UNSW computer science capstone project with Atlassian as the client. Our team built a Jira dashboard gadget on Atlassian Forge using React and D3, transforming Jira issue history into interactive Sankey diagrams. Features include JQL-based filtering, configurable workflow steps, custom datasets, circular flow visualisation and CSV export. As Product Owner, I coordinated requirements and feature priorities, communicated with the client and contributed to implementation, UI improvements and debugging.",
+    tech: ["React","JavaScript","D3.js","Atlassian Forge","Jira API","JQL","Agile / Scrum"],
+    link: "#"
+  },
   {
     id: "lemat",
     name: "LEMAT Piano Teaching Aid",
@@ -967,19 +997,7 @@ const projects = [
     tech: ["Wearable Sensors","Low-Power Embedded Systems","Hardware Architecture","Research"],
     link: "#"
   },
-  {
-    id: "pv-converter",
-    name: "Solar System Design",
-    status: "complete",
-    category: "Hardware",
-    filters: ["hardware","complete"],
-    icon: "",
-    image: "",
-    description: "An elective project dealing with a design challenge of supplying two loads with different requirements through a solar panel.",
-    longDescription: "This project explores two different loads (resistors) that have different voltage requirements. With the first load, two modes are implemented, namely fixed mode, where a constant voltage is delivered to the load. The other is maximum point power tracking, where the maximum power of the PV panel is tracked and supplied.",
-    tech: ["MATLAB", "Python", "Arduino"],
-    link: "#"
-  },
+
 ];
 
 /* ---------------- render project cards ---------------- */
@@ -987,7 +1005,7 @@ const grid = document.getElementById("projectGrid");
 
 function handleImageError(imgEl, iconKey){
   const wrapper = document.createElement("span");
-  wrapper.innerHTML = ICONS[iconKey];
+  wrapper.innerHTML = ICONS[iconKey] || ICONS.code;
   imgEl.replaceWith(wrapper.firstElementChild);
 }
 
@@ -996,9 +1014,9 @@ function visualHTML(p){
   // if that file is missing (e.g. before you've added it yet).
   if(p.image){
     return `<img src="${p.image}" alt="${p.name}" loading="lazy"
-              onerror="handleImageError(this,'${p.icon}')">`;
+              onerror="handleImageError(this,'${ICONS[p.icon] ? p.icon : "code"}')">`;
   }
-  return ICONS[p.icon];
+  return ICONS[p.icon] || ICONS.code;
 }
 
 function cardHTML(p){
@@ -1067,12 +1085,12 @@ function openModal(id){
       <div class="tag-row">
         ${p.tech.map(t => `<span class="tag">${t}</span>`).join('')}
       </div>
-      <div class="modal-actions">
+      ${p.link && p.link !== "#" ? `<div class="modal-actions">
         <a href="${p.link}" class="btn btn-primary" target="_blank" rel="noopener">
           Open Repository
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-      </div>
+      </div>` : ""}
     </div>`;
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
