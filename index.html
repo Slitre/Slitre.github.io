@@ -986,16 +986,17 @@ const projects = [
   },
   {
     id: "wearable-eye",
-    name: "Low-Power Wearable Eye Sensing",
-    status: "research",
-    category: "Thesis / Embedded Systems",
-    filters: ["hardware","research"],
+    name: "Low-Power & Self-Power Solutions for Head-Mounted Wearables",
+    status: "progress",
+    category: "Honours Thesis / Embedded Systems · Thesis A Completed",
+    filters: ["hardware","software","research","in-progress"],
     icon: "eye",
     image: "assets/images/wearable-eye.jpg",
-    description: "A thesis project currently in the research and architecture stage, investigating low-power wearable eye sensing and energy-efficient sensing systems.",
-    longDescription: "This thesis work is exploring how to sense eye behaviour continuously on a wearable device without the power budget of conventional camera-based tracking. Currently in the research and system-architecture phase — surveying low-power sensing approaches and sketching the hardware architecture before any board is fabricated.",
-    tech: ["Wearable Sensors","Low-Power Embedded Systems","Hardware Architecture","Research"],
-    link: "#"
+    description: "Investigating adaptive power management and supplementary energy harvesting for head-mounted wearable systems, using hybrid acoustic–infrared eye sensing. Thesis A completed; experimental validation to follow.",
+    longDescription: "My honours thesis investigates hardware-level energy optimisation for head-mounted wearables. During Thesis A, I proposed a hybrid acoustic–infrared sensing architecture, designed and fabricated a glasses-based wearable platform, constructed a contact–separation triboelectric generator, and developed a numerical power-management simulation. Under the assumed operating conditions, adaptive operation reduced simulated sensor-module energy consumption by approximately 49.7% compared with a fixed 5 Hz hybrid configuration, while meeting the same simulated reference-timing requirements. Thesis B will focus on hardware implementation, electrical characterisation, sensing performance and usable harvested energy.",
+    tech: ["Embedded Systems","Power Management","Energy Harvesting","Acoustic / IR Sensing","Python","3D Printing","TENG"],
+    link: "assets/thesis-a.pdf",
+    linkLabel: "Read Thesis A Report (PDF)"
   },
 
 ];
@@ -1087,7 +1088,7 @@ function openModal(id){
       </div>
       ${p.link && p.link !== "#" ? `<div class="modal-actions">
         <a href="${p.link}" class="btn btn-primary" target="_blank" rel="noopener">
-          Open Repository
+          ${p.linkLabel || "Open Repository"}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>` : ""}
